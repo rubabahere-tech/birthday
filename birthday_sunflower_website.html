@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🌻</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+    background: #090909;
+    color: #fff8c9;
+  }
+
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 40px 18px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(255, 210, 0, .18), transparent 35%),
+      linear-gradient(145deg, #050505, #161300 55%, #050505);
+  }
+
+  .stars, .petals, .confetti { position: absolute; inset: 0; pointer-events: none; }
+
+  .star {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: #ffd400;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffd400;
+    animation: twinkle 2s infinite alternate;
+  }
+  @keyframes twinkle { from {opacity:.2; transform:scale(.7)} to {opacity:1; transform:scale(1.5)} }
+
+  .card {
+    position: relative;
+    z-index: 5;
+    width: min(720px, 100%);
+    padding: clamp(32px, 7vw, 70px) clamp(22px, 7vw, 65px);
+    text-align: center;
+    border: 2px solid #ffd400;
+    border-radius: 30px;
+    background: rgba(8,8,8,.82);
+    box-shadow: 0 0 45px rgba(255,212,0,.18), inset 0 0 35px rgba(255,212,0,.05);
+    backdrop-filter: blur(7px);
+  }
+
+  .sunflower {
+    width: 105px; height: 105px;
+    margin: 0 auto 22px;
+    position: relative;
+    animation: sway 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(255,212,0,.5));
+  }
+  .petal {
+    position: absolute;
+    width: 31px; height: 52px;
+    background: #ffd400;
+    border-radius: 60% 60% 45% 45%;
+    left: 37px; top: 2px;
+    transform-origin: 50% 50px;
+  }
+  .petal:nth-child(1){transform:rotate(0deg)}
+  .petal:nth-child(2){transform:rotate(45deg)}
+  .petal:nth-child(3){transform:rotate(90deg)}
+  .petal:nth-child(4){transform:rotate(135deg)}
+  .petal:nth-child(5){transform:rotate(180deg)}
+  .petal:nth-child(6){transform:rotate(225deg)}
+  .petal:nth-child(7){transform:rotate(270deg)}
+  .petal:nth-child(8){transform:rotate(315deg)}
+  .center {
+    position:absolute; width:45px; height:45px;
+    left:30px; top:30px;
+    background:#171000;
+    border:4px solid #b98c00;
+    border-radius:50%;
+  }
+  @keyframes sway {
+    0%,100% { transform:rotate(-3deg) }
+    50% { transform:rotate(3deg) }
+  }
+
+  .eyebrow {
+    color:#ffd400;
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font: 700 12px/1.5 Arial, sans-serif;
+    margin-bottom:12px;
+  }
+  h1 {
+    font-size: clamp(42px, 11vw, 86px);
+    line-height:.95;
+    color:#ffd400;
+    text-shadow: 0 0 25px rgba(255,212,0,.3);
+    margin-bottom:18px;
+  }
+  .name {
+    color:#fff;
+    font-size: clamp(25px, 6vw, 43px);
+    font-weight:bold;
+    margin-bottom:24px;
+  }
+  .message {
+    color:#eee;
+    font-size: clamp(17px, 3vw, 21px);
+    line-height:1.8;
+  }
+  .message strong { color:#ffd400; }
+
+  .button {
+    margin-top:30px;
+    display:inline-block;
+    padding:14px 28px;
+    border:1px solid #ffd400;
+    border-radius:999px;
+    color:#0a0a0a;
+    background:#ffd400;
+    text-decoration:none;
+    font:bold 15px Arial,sans-serif;
+    cursor:pointer;
+    transition:.25s;
+  }
+  .button:hover { transform:translateY(-3px); box-shadow:0 8px 25px rgba(255,212,0,.3); }
+
+  .scroll {
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#aaa;
+    font:11px Arial,sans-serif;
+    letter-spacing:2px;
+  }
+
+  .falling-petal {
+    position:absolute;
+    top:-50px;
+    width:14px; height:22px;
+    background:#ffd400;
+    border-radius:70% 30% 70% 30%;
+    opacity:.75;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform:translate3d(var(--drift),110vh,0) rotate(720deg); opacity:0; }
+  }
+
+  .confetti-piece {
+    position:absolute;
+    top:-20px;
+    width:9px; height:18px;
+    background:#ffd400;
+    animation: confettiFall linear forwards;
+  }
+  .confetti-piece.black { background:#fff; }
+  @keyframes confettiFall {
+    to { transform:translate3d(var(--x),110vh,0) rotate(900deg); opacity:.2; }
+  }
+
+  .wish {
+    padding:70px 20px;
+    text-align:center;
+    background:#ffd400;
+    color:#090909;
+  }
+  .wish h2 { font-size:clamp(30px,7vw,55px); margin-bottom:20px; }
+  .wish p { max-width:750px; margin:auto; font-size:18px; line-height:1.8; }
+
+  footer {
+    background:#090909;
+    text-align:center;
+    padding:25px 15px;
+    color:#ffd400;
+    font:12px Arial,sans-serif;
+    letter-spacing:1px;
+  }
+
+  @media (max-width:480px) {
+    .card { border-radius:22px; }
+    .message { line-height:1.65; }
+    .sunflower { transform:scale(.85); margin-bottom:10px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="stars" id="stars"></div>
+  <div class="petals" id="petals"></div>
+  <div class="confetti" id="confetti"></div>
+
+  <main class="card">
+    <div class="sunflower" aria-label="Sunflower animation">
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div>
+      <div class="center"></div>
+    </div>
+
+    <div class="eyebrow">A little birthday surprise</div>
+    <h1>Happy Birthday</h1>
+    <div class="name">To My Favorite Person ✨</div>
+
+    <p class="message">
+      Today is all about <strong>you</strong> — the person who makes ordinary
+      moments feel special and brings a little more light into my world.
+      I hope this new year of your life is filled with laughter, beautiful
+      memories, endless happiness, and every little thing your heart wishes for.
+      <br><br>
+      <strong>You deserve the world and so much more.</strong> 🌻
+    </p>
+
+    <button class="button" onclick="celebrate()">Make a Wish ✨</button>
+  </main>
+
+  <div class="scroll">SCROLL FOR A LITTLE MORE ↓</div>
+</section>
+
+<section class="wish">
+  <h2>May your year shine bright 🌻</h2>
+  <p>
+    May you always have reasons to smile, people who love you deeply,
+    dreams worth chasing, and moments you'll remember forever.
+    Happy Birthday — today, tomorrow, and every day, you are worth celebrating.
+  </p>
+</section>
+
+<footer>Made with love & sunshine ✦</footer>
+
+<script>
+  const stars = document.getElementById("stars");
+  for (let i = 0; i < 55; i++) {
+    const s = document.createElement("span");
+    s.className = "star";
+    s.style.left = Math.random()*100 + "%";
+    s.style.top = Math.random()*100 + "%";
+    s.style.animationDelay = Math.random()*2 + "s";
+    stars.appendChild(s);
+  }
+
+  function createPetals(count = 16) {
+    const box = document.getElementById("petals");
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("span");
+      p.className = "falling-petal";
+      p.style.left = Math.random()*100 + "%";
+      p.style.animationDuration = (5 + Math.random()*7) + "s";
+      p.style.animationDelay = Math.random()*5 + "s";
+      p.style.setProperty("--drift", (Math.random()*220-110) + "px");
+      box.appendChild(p);
+      setTimeout(() => p.remove(), 13000);
+    }
+  }
+
+  function celebrate() {
+    const box = document.getElementById("confetti");
+    for (let i = 0; i < 120; i++) {
+      const c = document.createElement("span");
+      c.className = "confetti-piece" + (i % 4 === 0 ? " black" : "");
+      c.style.left = Math.random()*100 + "%";
+      c.style.animationDuration = (2 + Math.random()*3) + "s";
+      c.style.animationDelay = Math.random()*0.8 + "s";
+      c.style.setProperty("--x", (Math.random()*500-250) + "px");
+      c.style.transform = "rotate(" + Math.random()*360 + "deg)";
+      box.appendChild(c);
+      setTimeout(() => c.remove(), 5500);
+    }
+    createPetals(30);
+  }
+
+  createPetals();
+  setTimeout(celebrate, 700);
+</script>
+</body>
+</html>
